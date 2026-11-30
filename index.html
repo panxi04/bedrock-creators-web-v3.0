@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>创作者星图 · Bilibili Minecraft</title>
+<meta name="description" content="B 站 Minecraft 创作者合作网络：可缩放、可搜索、可追踪合作路径的星图。">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="stylesheet" href="css/app.css?v=20261130">
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem("bedrock.theme.v1");
+    document.documentElement.setAttribute("data-theme", saved === "light" ? "light" : "dark");
+  } catch (e) {
+    document.documentElement.setAttribute("data-theme", "dark");
+  }
+})();
+</script>
+</head>
+<body>
+
+<div id="stage" aria-label="创作者关系星图">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <canvas id="avatars" aria-hidden="true"></canvas>
+  <canvas id="effects" aria-hidden="true"></canvas>
+</div>
+
+<header id="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+        <ellipse cx="16" cy="16" rx="12" ry="5.4" stroke="currentColor" stroke-width="1.3" transform="rotate(-28 16 16)"/>
+        <circle cx="16" cy="16" r="3" fill="currentColor"/>
+        <circle cx="25.4" cy="10.6" r="1.5" fill="currentColor" opacity=".8"/>
+      </svg>
+    </span>
+    <div class="brand-text">
+      <b id="brandName">创作者星图</b>
+      <span id="brandSub">Bilibili Minecraft</span>
+    </div>
+  </div>
+
+  <div class="view-controls" id="viewControls">
+    <label class="pick" title="切换数据分区">
+      <span>数据</span>
+      <select id="sourceSelect" aria-label="选择数据分区">
+        <option value="bedrock.json" data-kind="bedrock">基岩版</option>
+        <option value="java.json" data-kind="java">Java版</option>
+        <option value="create.json" data-kind="create">机械动力</option>
+      </select>
+    </label>
+    <label class="pick" title="切换排布方式">
+      <span>布局</span>
+      <select id="layoutSelect" aria-label="选择布局">
+        <option value="flat" data-hint="自由散点">星野 · 自由散点</option>
+        <option value="hierarchy" data-hint="逐层展开">年轮 · 逐层展开</option>
+        <option value="hub" data-hint="核心辐射">恒星 · 核心辐射</option>
+        <option value="comm" data-hint="兴趣聚落">群岛 · 兴趣聚落</option>
+      </select>
+    </label>
+    <label class="switch" id="avatarToggle" title="低缩放时也绘制头像（更吃内存）">
+      <input id="allAvatars" type="checkbox">
+      <span>全部头像</span>
+    </label>
+  </div>
+
+  <div class="search-wrap" id="searchWrap">
+    <svg class="search-glass" width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <circle cx="8.4" cy="8.4" r="5.6" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M12.8 12.8 17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </svg>
+    <input id="searchInput" type="text" placeholder="搜索名字 / UID" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-controls="searchPanel" aria-expanded="false" aria-label="搜索创作者名字或 UID">
+    <kbd id="searchKbd" aria-hidden="true">/</kbd>
+    <button id="searchClear" class="field-btn" type="button" aria-label="清空搜索" hidden>
+      <svg width="11" height="11" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
+    </button>
+    <button id="helperBtn" class="field-btn helper" type="button" title="联网功能由 graph-server 提供" aria-label="联网功能说明">
+      <svg width="13" height="13" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M11.4 2.2 4.6 11h4.8L8 17.8 15.4 8.9h-4.8l.8-6.7Z" fill="currentColor"/></svg>
+    </button>
+  </div>
+
+  <div class="top-actions">
+    <button id="themeBtn" class="icon-btn" type="button" aria-label="切换深色 / 白色界面" title="切换界面配色">
+      <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <circle cx="10" cy="10" r="3.4" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M15.7 4.3l-1.4 1.4M5.7 14.3l-1.4 1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <span id="themeLabel">白色</span>
+    </button>
+    <button id="shareBtn" class="icon-btn" type="button" title="复制当前视图链接">
+      <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M10 13.5V3.4M6.6 6.6 10 3.2l3.4 3.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M4 13v3.4h12V13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span>分享</span>
+    </button>
+    <button id="exportBtn" class="icon-btn" type="button" title="导出 PNG（聚焦时导出该人物的小星图）">
+      <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M10 3v10.6M6.6 10.2 10 13.6l3.4-3.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M4 13v3.4h12V13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span>导出</span>
+    </button>
+  </div>
+</header>
+
+<div id="modeBar" hidden>
+  <span id="modeFaces" class="mode-faces"></span>
+  <span id="modeText" class="mode-text"></span>
+  <button id="modeExit" class="mode-exit" type="button">退出 <kbd>Esc</kbd></button>
+</div>
+
+<div id="searchPanel" hidden>
+  <div id="searchList" role="listbox" aria-label="搜索结果"></div>
+  <div id="searchFoot"></div>
+  <div id="searchActions">
+    <button id="biliSearchBtn" type="button" hidden>B 站搜索 ↗</button>
+    <button id="onlineSearchBtn" type="button" hidden>联网搜人</button>
+    <button id="searchBackBtn" type="button" hidden>‹ 返回</button>
+    <button id="addUpBtn" type="button">＋ 添加 UP</button>
+  </div>
+</div>
+
+<div id="helperPop" hidden>
+  <div class="pop-head"><b>联网功能</b><button id="helperPopClose" type="button" aria-label="关闭">✕</button></div>
+  <p>请打开 <b>graph-server.exe</b>。联网搜人、看作品、导出真实头像都由它统一提供。</p>
+  <div class="pop-actions"><button id="helperRetry" type="button" class="btn">重新检测</button></div>
+  <p class="pop-tip">双击与本页同目录的 <code>graph-server.exe</code>，保持窗口开启即可。</p>
+  <p class="pop-wait" data-net-wait></p>
+</div>
+
+<aside id="profile" hidden aria-label="创作者详情">
+  <button id="profileClose" class="close-x" type="button" aria-label="关闭详情">✕</button>
+  <div class="profile-hero">
+    <span id="profileFace" class="face face-lg"></span>
+    <div class="profile-id">
+      <b id="profileName"></b>
+      <span id="profileUid"></span>
+      <span id="profileTopics" class="topics">分区读取中…</span>
+    </div>
+  </div>
+  <div class="profile-stats">
+    <div><b id="profilePosts">—</b><span>投稿数</span></div>
+    <div><b id="profileLinks">—</b><span>合作关系</span></div>
+  </div>
+  <div id="profileGroupSec" class="profile-group" hidden>
+    <p class="mini-label">所属圈子</p>
+    <button id="profileGroup" type="button"></button>
+  </div>
+  <div class="profile-neighbors">
+    <p class="mini-label">最常合作</p>
+    <div id="profileNeighbors"></div>
+  </div>
+  <div class="profile-actions">
+    <button id="profileWorks" type="button">看作品</button>
+    <button id="profileFav" type="button">加入我的添加</button>
+    <button id="profileFocus" type="button">聚焦</button>
+    <button id="profileCopy" type="button">复制 UID</button>
+  </div>
+</aside>
+
+<section id="insight" class="dock-panel collapsed" aria-label="数据洞察">
+  <button id="insightHead" class="dock-head" type="button" aria-expanded="false" aria-controls="insightBody">
+    <b>数据洞察</b>
+    <span id="insightSource" class="dock-hint">概览</span>
+    <i class="caret" aria-hidden="true"></i>
+  </button>
+  <div id="insightBody" class="dock-body">
+    <div id="insightTabs" class="tabs">
+      <button type="button" data-tab="posts" class="on">投稿分布</button>
+      <button type="button" data-tab="degree">合作分布</button>
+      <button type="button" data-tab="link">关系类型</button>
+      <button type="button" data-tab="comm">社区地图</button>
+    </div>
+    <p id="insightNote" class="dock-note"></p>
+    <div id="insightChart" class="dock-chart"></div>
+  </div>
+</section>
+
+<section id="ranking" class="dock-panel collapsed" aria-label="创作者排行榜">
+  <button id="rankResize" class="rank-resize" type="button" aria-label="拖动调整排行榜大小，单击恢复" title="拖动调整大小 · 单击恢复">
+    <svg class="grip" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 2H2v4M2 2l4 4M10 14h4v-4M14 14l-4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    <svg class="reset" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 6h4V2M6 6 2 2M14 10h-4v4M10 10l4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+  </button>
+  <button id="rankHead" class="dock-head rank-head" type="button" aria-expanded="false" aria-controls="rankBody">
+    <b>创作者榜</b>
+    <span id="rankHint" class="dock-hint">展开</span>
+    <i class="caret" aria-hidden="true"></i>
+  </button>
+  <div id="rankBody" class="dock-body rank-body">
+    <div id="rankTabs" class="tabs">
+      <button type="button" data-metric="posts" class="on">投稿数</button>
+      <button type="button" data-metric="links">合作数</button>
+      <button type="button" data-metric="fans">粉丝数</button>
+    </div>
+    <p id="rankNote" class="dock-note" hidden></p>
+    <div id="rankList" class="rank-list"></div>
+    <div id="rankFoot" class="rank-foot"></div>
+  </div>
+</section>
+
+<div id="dock" aria-label="图谱工具">
+  <button id="resetBtn" type="button" title="回到全图（也可双击空白处）">
+    <svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="6.2" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2" fill="currentColor"/></svg>
+    <span>全图</span>
+  </button>
+  <button id="connectBtn" type="button" title="看看两位创作者之间隔了几跳">
+    <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="4" cy="10" r="2.2" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="10" r="2.2" stroke="currentColor" stroke-width="1.6"/><path d="M6.2 10h7.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1.4 2.4"/></svg>
+    <span>连接两位</span>
+  </button>
+  <button id="applyBtn" type="button" title="你关注的 UP 没被收录？点这里申请">
+    <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3.2v13.6M3.2 10h13.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span>申请收录</span>
+  </button>
+</div>
+
+<div id="pathBar" hidden>
+  <span id="pathHops" class="path-hops"></span>
+  <div id="pathChain" class="path-chain"></div>
+  <button id="pathClose" type="button" aria-label="关闭路径">✕</button>
+</div>
+
+<div id="sharePop" hidden>
+  <p>浏览器不允许自动写入剪贴板，请选中链接后按 <kbd>Ctrl</kbd>+<kbd>C</kbd>：</p>
+  <input id="shareUrl" readonly>
+  <div class="pop-actions">
+    <button id="shareRetry" type="button" class="btn">再试一次</button>
+    <button id="sharePopClose" type="button" class="btn ghost">关闭</button>
+  </div>
+</div>
+
+<div id="nodeMenu" hidden></div>
+
+<div id="searchModal" class="modal" hidden aria-hidden="true">
+  <div class="sheet sheet-sm" role="dialog" aria-label="选择创作者">
+    <div class="sheet-head">
+      <b id="pickerTitle">选择创作者</b>
+      <span class="head-btns">
+        <button id="pickerCancel" class="close-x inline" type="button" aria-label="取消选择" hidden>‹</button>
+        <button id="pickerClose" class="close-x inline" type="button" aria-label="关闭">✕</button>
+      </span>
+    </div>
+    <input id="pickerInput" class="text-input" placeholder="输入名字或 UID" autocomplete="off" spellcheck="false">
+    <div id="pickerList" class="picker-list" role="listbox"></div>
+  </div>
+</div>
+
+<div id="connectModal" class="modal" hidden aria-hidden="true">
+  <div class="sheet" role="dialog" aria-label="连接两位创作者">
+    <div class="sheet-head">
+      <b>连接两位创作者</b>
+      <span class="head-btns">
+        <button id="connectCancel" class="close-x inline" type="button" aria-label="取消更改" hidden>‹</button>
+        <button id="connectClose" class="close-x inline" type="button" aria-label="关闭">✕</button>
+      </span>
+    </div>
+    <p class="sheet-lead">选两个人，看看他们之间隔了几跳、中间经过谁。</p>
+    <div class="slot-list">
+      <button id="slotA" class="slot" type="button"><span class="slot-plus">＋</span><span class="slot-text"><b>选择第一位创作者</b><span>点这里搜索</span></span></button>
+      <button id="slotB" class="slot" type="button"><span class="slot-plus">＋</span><span class="slot-text"><b>选择第二位创作者</b><span>点这里搜索</span></span></button>
+    </div>
+  </div>
+</div>
+
+<div id="worksModal" class="modal" hidden aria-hidden="true">
+  <div class="sheet sheet-wide" role="dialog" aria-label="创作者作品">
+    <div class="works-head">
+      <span id="worksFace" class="face face-sm"></span>
+      <div class="works-id"><b id="worksName"></b><span id="worksMeta"></span></div>
+      <button class="close-x inline" data-close type="button" aria-label="关闭">✕</button>
+    </div>
+    <div id="worksBody" class="works-body"></div>
+    <div class="works-foot">
+      <span class="net-status" data-net-status>联网功能检测中…</span>
+      <a id="worksSpace" class="link" target="_blank" rel="noopener noreferrer">B 站空间 ↗</a>
+      <a id="worksSearch" class="link" target="_blank" rel="noopener noreferrer">在 B 站搜索 ↗</a>
+      <button id="worksFav" class="btn" type="button">加入我的添加</button>
+    </div>
+  </div>
+</div>
+
+<div id="addModal" class="modal" hidden aria-hidden="true">
+  <div class="sheet sheet-sm" role="dialog" aria-label="添加 UP">
+    <div class="sheet-head"><b>添加 UP 到「我的添加」</b><button class="close-x inline" data-close type="button" aria-label="关闭">✕</button></div>
+    <p class="sheet-lead">粘贴 UID、空间链接，或任意含 UID 的 B 站链接。名字和头像会保存在本机浏览器里。</p>
+    <input id="addInput" class="text-input" placeholder="例如 396443102 或 https://space.bilibili.com/396443102" autocomplete="off" spellcheck="false">
+    <div id="addMsg" class="form-msg"></div>
+    <div class="sheet-foot">
+      <span class="net-status" data-net-status>联网功能检测中…</span>
+      <button id="addSubmit" class="btn primary" type="button">添加</button>
+    </div>
+  </div>
+</div>
+
+<div id="applyModal" class="modal" hidden aria-hidden="true">
+  <div class="sheet sheet-sm" role="dialog" aria-label="申请收录 UP">
+    <div class="sheet-head"><b>申请收录 UP</b><button class="close-x inline" data-close type="button" aria-label="关闭">✕</button></div>
+    <p class="sheet-lead">你关注的 UP 没有被收录？填写信息提交，由管理员审核。</p>
+    <div class="form-grid">
+      <label><span>UP 主昵称</span><input id="applyName" class="text-input" placeholder="例如 籽岷" autocomplete="off" spellcheck="false"></label>
+      <label><span>UID</span><input id="applyId" class="text-input" placeholder="例如 396443102" autocomplete="off" spellcheck="false"></label>
+      <label><span>稿件数量</span><input id="applyVideos" class="text-input" type="number" min="0" placeholder="选填，例如 45"></label>
+    </div>
+    <div id="applyMsg" class="form-msg"></div>
+    <div class="sheet-foot">
+      <span class="foot-tip">昵称和 UID 至少填一个</span>
+      <button id="applySubmit" class="btn primary" type="button">提交申请</button>
+    </div>
+  </div>
+</div>
+
+<div id="tip" aria-hidden="true"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div id="bootScreen">
+  <div class="boot-inner">
+    <span class="boot-orbit" aria-hidden="true"><i></i></span>
+    <b>创作者星图</b>
+    <p id="bootText">正在读取星图数据…</p>
+  </div>
+</div>
+
+<script src="js/core.js?v=20261130"></script>
+<script src="js/graph.js?v=20261130"></script>
+<script src="js/online.js?v=20261130"></script>
+<script src="js/search.js?v=20261130"></script>
+<script src="js/detail.js?v=20261130"></script>
+<script src="js/connect.js?v=20261130"></script>
+<script src="js/rank.js?v=20261130"></script>
+<script src="js/stats.js?v=20261130"></script>
+<script src="js/apply.js?v=20261130"></script>
+</body>
+</html>
