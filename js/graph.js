@@ -1456,6 +1456,12 @@
     if (!window.GRAPH_ONLINE || !window.GRAPH_ONLINE.isOnline || !window.GRAPH_ONLINE.isOnline()) return false;
     return location.protocol !== "file:" || !!helperBase();
   }
+  function canExportFaces() {
+    // http(s) always has the same-origin /img route; don't wait for the
+    // optional /ping probe (it can still be "checking" when export is clicked).
+    if (location.protocol !== "file:") return true;
+    return helperUsable();
+  }
   function cleanAvatar(face) {
     if (!face || cleanFail.has(face)) return Promise.resolve(null);
     if (cleanCache.has(face)) return Promise.resolve(cleanCache.get(face));
@@ -1490,7 +1496,7 @@
   }
   function prefetchClean(faces, deadline) {
     var list = faces.slice(0, 460);
-    if (!list.length || !helperUsable()) return Promise.resolve();
+    if (!list.length || !canExportFaces()) return Promise.resolve();
     return new Promise(function (resolve) {
       var index = 0, active = 0, done = false;
       var timer = setTimeout(function () { done = true; resolve(); }, deadline);
@@ -1555,46 +1561,128 @@
     g.setTransform(ratio, 0, 0, ratio, 0, 0);
     g.fillStyle = p.bg;
     g.fillRect(0, 0, W, H);
+    var ids = plan.ids || nodes.map(function (_, i) { return i; });
+    var minScreen = plan.kind === "subset" ? (ids.length <= 10 ? 12 : 7) : 1.5;
+    var maxScreen = plan.kind === "subset" ? 15 : 48;
+    var minWorld = minScreen / viewScale;
+    var maxWorld = maxScreen / viewScale;
+    // Focus exports can contain authors whose layout nodes are extremely close.
+    // Relax those few screen positions just for export, so circles and avatars
+    // stay readable instead of piling on top of each other.
+    var posMap = null;
+    if (plan.kind === "subset" && ids.length <= 400) {
+      posMap = {};
+      var pts = ids.map(function (idx) {
+        var n = nodes[idx];
+        return { idx: idx, x: n.x * viewScale + ox, y: n.y * viewScale + oy,
+          r: Math.max(minScreen, Math.min(maxScreen, n.r * viewScale)) };
+      });
+      for (var pass = 0; pass < 300; pass++) {
+        var moved = false;
+        for (var pi = 0; pi < pts.length; pi++) {
+          for (var pj = pi + 1; pj < pts.length; pj++) {
+            var a = pts[pi], b = pts[pj];
+            var dx = b.x - a.x, dy = b.y - a.y;
+            var need = a.r + b.r + 8;
+            var dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist >= need) continue;
+            if (dist < 0.01) { dx = 0.5 + (pi % 3) * 0.1; dy = 0.5 + (pj % 3) * 0.1; dist = Math.hypot(dx, dy); }
+            var shift = (need - dist) / 2;
+            var ux = dx / dist, uy = dy / dist;
+            a.x -= ux * shift; a.y -= uy * shift;
+            b.x += ux * shift; b.y += uy * shift;
+            moved = true;
+          }
+        }
+        if (!moved) break;
+      }
+      pts.forEach(function (item) {
+        posMap[item.idx] = { x: (item.x - ox) / viewScale, y: (item.y - oy) / viewScale };
+      });
+    }
+    function exportPoint(idx) {
+      return posMap && posMap[idx] ? posMap[idx] : nodes[idx];
+    }
     g.setTransform(ratio * viewScale, 0, 0, ratio * viewScale, ratio * ox, ratio * oy);
     if (plan.edges && plan.edges.length) {
       g.beginPath();
       plan.edges.forEach(function (ei) {
         var e = links[ei];
         if (!e) return;
-        g.moveTo(nodes[e.a].x, nodes[e.a].y);
-        g.lineTo(nodes[e.b].x, nodes[e.b].y);
+        var ea = exportPoint(e.a), eb = exportPoint(e.b);
+        g.moveTo(ea.x, ea.y);
+        g.lineTo(eb.x, eb.y);
       });
       g.lineWidth = Math.max(0.8, 1.25 / viewScale);
       g.strokeStyle = "rgba(" + p.edge + "," + (p.edgeAlpha + 0.08) + ")";
       g.stroke();
     }
-    var ids = plan.ids || nodes.map(function (_, i) { return i; });
-    // Guarantee a readable on-screen size: the canvas is transformed by
-    // viewScale, so convert the desired screen pixels back to world units.
-    var minScreen = plan.kind === "subset" ? (ids.length <= 10 ? 12 : 7) : 1.5;
-    var minWorld = minScreen / viewScale;
-    var maxWorld = 48 / viewScale;
     var fontFamily = getComputedStyle(document.body).fontFamily;
     g.textAlign = "center";
     g.textBaseline = "middle";
+    function exportRadius(n, idx) {
+      return Math.max(minWorld, Math.min(maxWorld, n.r));
+    }
+    // Focus exports can contain two authors whose layout nodes are very close.
+    // Keep their circles/letters, but only paint avatars that have enough room.
+    var avatarAllowed = null;
+    if (useAvatars && plan.kind === "subset") {
+      avatarAllowed = new Set();
+      var order = ids.slice().sort(function (a, b) {
+        var af = focus && (a === focus.anchor || (focus.endpoints && focus.endpoints.has(a))) ? 1 : 0;
+        var bf = focus && (b === focus.anchor || (focus.endpoints && focus.endpoints.has(b))) ? 1 : 0;
+        if (af !== bf) return bf - af;
+        return (nodes[b].degree || 0) - (nodes[a].degree || 0);
+      });
+      var cell = 48, occupied = new Map();
+      function freeSpot(x, y, r) {
+        var gx = Math.floor(x / cell), gy = Math.floor(y / cell);
+        for (var oxx = -1; oxx <= 1; oxx++) {
+          for (var oyy = -1; oyy <= 1; oyy++) {
+            var bucket = occupied.get((gx + oxx) + ":" + (gy + oyy));
+            if (!bucket) continue;
+            for (var q = 0; q < bucket.length; q += 3) {
+              var gap = r + bucket[q + 2] + 1;
+              var dx = x - bucket[q], dy = y - bucket[q + 1];
+              if (dx * dx + dy * dy < gap * gap) return false;
+            }
+          }
+        }
+        return true;
+      }
+      order.forEach(function (idx) {
+        var n = nodes[idx];
+        if (!n || !cleanCache.get(n.face)) return;
+        var r = exportRadius(n, idx) * viewScale;
+        var p = exportPoint(idx);
+        var sx = p.x * viewScale + ox, sy = p.y * viewScale + oy;
+        if (!freeSpot(sx, sy, r)) return;
+        avatarAllowed.add(idx);
+        var key = Math.floor(sx / cell) + ":" + Math.floor(sy / cell);
+        var bucket = occupied.get(key);
+        if (!bucket) { bucket = []; occupied.set(key, bucket); }
+        bucket.push(sx, sy, r);
+      });
+    }
     ids.forEach(function (idx) {
       var n = nodes[idx];
-      var r = Math.max(minWorld, Math.min(maxWorld, n.r));
+      var p = exportPoint(idx);
+      var r = exportRadius(n, idx);
       g.beginPath();
-      g.arc(n.x, n.y, r, 0, Math.PI * 2);
+      g.arc(p.x, p.y, r, 0, Math.PI * 2);
       g.fillStyle = nodeColor(idx);
       g.fill();
       var sprite = useAvatars ? cleanCache.get(n.face) : null;
-      if (sprite) g.drawImage(sprite, n.x - r, n.y - r, r * 2, r * 2);
+      if (sprite && (!avatarAllowed || avatarAllowed.has(idx))) g.drawImage(sprite, p.x - r, p.y - r, r * 2, r * 2);
       else if (r * viewScale >= 7) {
         g.fillStyle = theme === "light" ? "rgba(38,50,66,.8)" : "rgba(230,237,248,.84)";
         var fontPx = Math.min(26, Math.max(7, r * viewScale)) / viewScale;
         g.font = fontPx + "px " + fontFamily;
-        g.fillText(SM.firstChar(n.name), n.x, n.y + 0.5);
+        g.fillText(SM.firstChar(n.name), p.x, p.y + 0.5);
       }
       if (r * viewScale >= 5 || focus && focus.nodes && focus.nodes.has(idx)) {
         g.beginPath();
-        g.arc(n.x, n.y, r + 1.6 / viewScale, 0, Math.PI * 2);
+        g.arc(p.x, p.y, r + 1.6 / viewScale, 0, Math.PI * 2);
         g.lineWidth = 1.4 / viewScale;
         g.strokeStyle = focus && focus.nodes && focus.nodes.has(idx) ? "#e6c07b" : "rgba(180,200,230,.55)";
         g.stroke();
@@ -1615,6 +1703,7 @@
     }
   }
   function runExport(plan) {
+    cleanFail.clear();
     var W = Math.max(1, Math.round(width)), H = Math.max(1, Math.round(height));
     var scale = 2;
     while (scale > 1 && W * H * scale * scale > 16e6) scale -= 0.25;
@@ -1632,17 +1721,22 @@
       sy = (H - 90) / 2 - (b.minY + b.maxY) / 2 * k + 10;
     }
     var faces = [];
-    if (helperUsable()) {
+    if (canExportFaces()) {
       var seen = {};
       (plan.ids || nodes.map(function (_, i) { return i; })).forEach(function (i) {
         var n = nodes[i];
         if (i === undefined || !n || !n.face || seen[n.face]) return;
-        if (n.r * k < (plan.kind === "subset" ? 3.2 : 5)) return;
+        // Focus exports must try every relevant face, even when the selected
+        // authors are far apart and the fit scale makes nodes tiny.
+        if (plan.kind !== "subset" && n.r * k < 5) return;
         seen[n.face] = 1;
         faces.push(n.face);
       });
     }
-    var pre = faces.length ? prefetchClean(faces, faces.length > 80 ? 3600 : 2400) : Promise.resolve();
+    var deadline = plan.kind === "subset"
+      ? Math.max(10000, Math.min(20000, faces.length * 400))
+      : (faces.length > 80 ? 5000 : 3000);
+    var pre = faces.length ? prefetchClean(faces, deadline) : Promise.resolve();
     return pre.then(function () {
       paintExport(g, plan, W, H, k, sx, sy, true, scale);
       var tainted = false;
