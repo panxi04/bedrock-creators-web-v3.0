@@ -796,7 +796,8 @@ html[data-theme="light"] .pick select { color-scheme: light; }
     animation: rise .2s var(--ease);
   }
   #insight { left: 8px; right: calc(8px + 134px); bottom: calc(8px + env(safe-area-inset-bottom)); width: auto; }
-  #ranking { right: 8px; bottom: calc(70px + env(safe-area-inset-bottom)); width: min(62vw, 230px); }
+  #ranking { left: 8px; right: auto; bottom: calc(70px + env(safe-area-inset-bottom)); width: min(62vw, 230px); }
+  #insight:not(.collapsed) ~ #ranking { display: none; }
   #ranking.sized { width: min(62vw, 230px) !important; height: auto !important; }
   #ranking.sized .rank-list { max-height: 34vh; }
   #dock { right: 8px; bottom: calc(8px + env(safe-area-inset-bottom)); height: 46px; }
